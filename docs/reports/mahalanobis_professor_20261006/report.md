@@ -133,7 +133,7 @@ K-means 중심 5개는 같은 클래스 안의 여러 형태를 복수 중심으
 | Prototype 구현 | `src/metric/prototypes.py`에서 mean 및 `kmeans_multi` 지원 확인 |
 | 이미지 내부 실행 스크립트 | `/workspace/ai_hub_pipeline/scripts/03_metric_learning/run_metric_grid.sh`, `run_metric_fewshot.sh`, `run_clustering_full42.sh` 확인 |
 | 수정본 사용설명서 | Downloads의 `implant_pipeline_new_사용설명서.md`; 서버 배포 태그 `implant_pipeline_new:20260917` 설명 |
-| 서버 반출 결과 파일 | `/Users/yunseojune/TRIA_LAB/implant_project/07_download_1.tar`; 81개 logits CSV, Python·shell·YAML 파일 없음 |
+| 서버 반출 결과 파일 | `/Users/yunseojune/TRIA_LAB/implant_project/archives/server_exports/07_download_1.tar`; 81개 logits CSV, Python·shell·YAML 파일 없음 |
 | 현재 저장소의 관련 평가 코드 | `tools/evaluate_unseen_mahalanobis.py`; 평균 prototype + pooled Ledoit–Wolf로, 이 보고서의 OAS 설정과는 다름 |
 
 **서버 파이프라인 코드가 로컬에 없다는 뜻은 아니다. Docker 이미지 내부에 보존돼 있다.** 다만 9월 8일 이미지와 9월 28일 OAS 후속 실험은 시점이 다르므로, 해당 이미지가 79.52%를 산출한 `galcov.sh` 및 후속 `evaluate.py`와 동일한지는 아직 확인되지 않았다. 실행 코드가 있다는 사실과 해당 결과를 정확히 재현할 버전이 확보됐다는 사실을 구분한다.

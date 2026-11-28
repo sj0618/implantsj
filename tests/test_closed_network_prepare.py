@@ -94,5 +94,17 @@ def test_closed_network_prepare() -> None:
     print("OK: closed-network dataset preparation test passed")
 
 
+def test_it_and_internal_are_one_label() -> None:
+    sys.path.insert(0, str(ROOT))
+    from src.closed_network_data import normalize_label
+
+    for raw in ("it(it)", "internal(in)", "IT (it)", "12. it(it)", "Internal"):
+        assert normalize_label(raw) == "internal(in)", raw
+    # 이름에 internal이 들어갈 뿐인 다른 제품은 그대로 둔다
+    for raw in ("Anyone internal(ai)", "exfeel internal", "atlas internal", "iu(iu)", "TS  III"):
+        assert normalize_label(raw) == " ".join(raw.split()), raw
+
+
 if __name__ == "__main__":
     test_closed_network_prepare()
+    test_it_and_internal_are_one_label()

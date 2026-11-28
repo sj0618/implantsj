@@ -1,6 +1,9 @@
 # implantsj
 
 임플란트 이미지 분류, SupCon 학습, unseen 클래스 평가를 위한 실험 코드입니다.
+
+> **라벨 기준 (2026-11-14):** AI-Hub 라벨 `it(it)`와 `internal(in)`은 같은 라벨이며 `internal` 하나로 합칩니다. 기준 클래스 수는 41개(seen 26 + unseen 15)입니다. 42클래스로 계산한 과거 결과와 근거는 [RESULTS.md](RESULTS.md) 맨 위에 있습니다.
+
 폐쇄망 GPU 서버에서는 다음 메뉴로 실행합니다.
 
 ```bash

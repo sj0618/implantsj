@@ -12,6 +12,13 @@
 - [폐쇄망 데이터 구조](analysis/CLOSED_NETWORK_DATASET_LAYOUT.md)
 - [데이터 구조 변경 검토](analysis/MODELS_DATASET_VIT_CHANGE_GUIDE.md)
 
+## 발표와 결과 파일
+
+- [종합 발표](presentations/발표.md), [쉬운말 발표](presentations/발표_쉬운말.md)
+- [속성 구분 보고](presentations/엑셀_구분불가_보고.pptx), [쉬운말 보고](presentations/엑셀_구분불가_보고_쉬운말.pptx)
+- [서버 백본 실험 결과표](reports/implant_experiment_summary_table.md)
+- [9월 실험 결과 PDF](reports/9월_실험결과.pdf), [전체 결과 Excel](reports/실험결과_전체.xlsx)
+
 ## 분석과 실험 기록
 
 - [ViT·OAS seen/unseen 교수님 보고서](reports/mahalanobis_professor_20261006/report.md)

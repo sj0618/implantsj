@@ -2741,7 +2741,7 @@
     },
     {
       "id": "server_backbone_comparison",
-      "source": "implant_experiment_summary_table.md",
+      "source": "docs/reports/implant_experiment_summary_table.md",
       "coverage": "blocked",
       "limitations": [
         "The September-8 backbone source/configs are restored under legacy/ai_hub_pipeline_20260908; identity with the September-18/19 runs is unverified.",

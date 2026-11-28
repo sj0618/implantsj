@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import os
 import random
+import re
 import shutil
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -44,9 +45,17 @@ def _read_json_text(path: Path) -> str:
     return raw.decode("utf-8", errors="replace")
 
 
+# 같은 제품(Warantec Internal)을 병원마다 it(it) / internal(in)으로 다르게 적은 라벨.
+# 2026-11-14 하나로 확정 — 근거는 RESULTS.md 맨 위 라벨 기준.
+MERGED_LABELS = {"it": "internal(in)", "internal": "internal(in)"}
+
+
 def normalize_label(text: str) -> str:
-    """Collapse whitespace so 'TS  III' and 'TS III' do not become two classes."""
-    return " ".join(str(text).split()).strip()
+    """Collapse whitespace so 'TS  III' and 'TS III' do not become two classes, then merge known duplicates."""
+    label = " ".join(str(text).split()).strip()
+    # 앞 번호("12.")와 끝 괄호("(it)")를 뗀 이름으로 비교한다: "it(it)", "12. IT (it)" 모두 같은 키.
+    key = re.sub(r"\s*\([^()]*\)\s*$", "", re.sub(r"^\s*\d+\s*\.\s*", "", label)).strip().casefold()
+    return MERGED_LABELS.get(key, label)
 
 
 def load_label_from_json(json_path: str | Path, label_keys: Sequence[str] = ("모델명",)) -> str:
